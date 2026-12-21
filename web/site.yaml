@@ -1,0 +1,35 @@
+# Settings for the web build (scripts/build.py). A fork changes these and rebuilds.
+
+title: Yoga Poses        # working title; see docs/notes/open-questions.md
+description: One page per yoga pose, with how to get into it, printable cards, and a player that talks you through a program.
+intro: >-
+  One page per pose: what it is, how to get into it, and how to make it easier or harder.
+  Print them as cards, or build a program and let the player talk you through it.
+lang: en
+
+# Where the built folder will be served. Links between pages are relative, so this is only
+# used for the canonical URL and the sitemap. A guess until Kalin decides (open questions).
+base_url: https://www.kalinflash.com/yoga/
+
+author: Kalin Ringkvist
+repo: https://github.com/kalinr/Yoga
+home:
+  name: KalinFlash.com
+  url: https://www.kalinflash.com/
+
+# Shown at the foot of every pose page, the cards page and the player.
+disclaimer: >-
+  These pages describe poses; they don't replace a teacher or medical advice.
+  Move gently, skip anything that hurts, and check with a doctor if you're pregnant,
+  injured or have a health condition.
+
+# true keeps search engines out until launch.
+noindex: true
+
+# Player defaults (people can change all of these in the player).
+player:
+  gap: 4                 # seconds of quiet between poses
+  instructions: first    # read the full instructions: first (first time a pose comes up) | always | never
+  chime: true            # a soft bell when each hold ends
+  rate: 0.95             # speaking speed, 0.5–1.5
+  halfway: 40            # say "halfway" in holds at least this long (seconds); 0 turns it off

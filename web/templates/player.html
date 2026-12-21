@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Player | {{ site.title }}{% endblock %}
+{% block description %}Build a yoga program and let the player talk you through it, pose by pose.{% endblock %}
+{% block body_class %}player-page{% endblock %}
+{% block main %}
+<div class="wrap player-wrap">
+  <section class="stage" id="stage" aria-label="Now playing">
+    <iframe id="frame" title="The current pose" src="about:blank"></iframe>
+    <div class="hud">
+      <div class="hud-now">
+        <p class="hud-step"><span id="hud-count"></span> <span id="hud-side"></span></p>
+        <p class="hud-name" id="hud-name">Choose a program and press Start</p>
+        <p class="hud-caption" id="hud-caption" aria-live="polite"></p>
+      </div>
+      <div class="hud-timer" id="hud-timer" aria-live="off"></div>
+      <div class="hud-controls">
+        <button type="button" class="btn icon" id="btn-prev" aria-label="Previous pose" title="Previous (←)">⏮</button>
+        <button type="button" class="btn primary big" id="btn-play">Start</button>
+        <button type="button" class="btn icon" id="btn-next" aria-label="Next pose" title="Next (→)">⏭</button>
+        <button type="button" class="btn icon" id="btn-stop" aria-label="Stop" title="Stop">⏹</button>
+        <button type="button" class="btn icon" id="btn-full" aria-label="Full screen" title="Full screen">⛶</button>
+      </div>
+      <progress id="hud-progress" max="1" value="0"></progress>
+    </div>
+  </section>
+
+  <section class="builder program-builder" aria-label="Program">
+    <div class="row">
+      <label class="grow">Program
+        <select id="program-pick"></select>
+      </label>
+      <label class="grow">Title <input id="program-title" type="text"></label>
+    </div>
+    <p class="note" id="program-desc"></p>
+    <ol id="steps" class="step-list"></ol>
+    <div class="row">
+      <label class="grow">Add a pose <select id="add-pose"></select></label>
+      <button type="button" class="btn" id="btn-add">Add</button>
+    </div>
+    <p class="total" id="total"></p>
+    <div class="row">
+      <button type="button" class="btn" id="btn-save">Save in this browser</button>
+      <button type="button" class="btn" id="btn-share">Copy a link to this program</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+
+    <details class="settings">
+      <summary>Voice and timing</summary>
+      <div class="row">
+        <label class="grow">Voice <select id="voice"></select></label>
+        <label>Speed <input id="rate" type="range" min="0.6" max="1.4" step="0.05"></label>
+      </div>
+      <div class="row">
+        <label>Read the full instructions
+          <select id="instructions">
+            <option value="first">the first time a pose comes up</option>
+            <option value="always">every time</option>
+            <option value="never">never (just the names)</option>
+          </select>
+        </label>
+        <label>Quiet between poses <input id="gap" type="number" min="0" max="60" step="1"> s</label>
+        <label class="check"><input id="chime" type="checkbox"> Chime when a hold ends</label>
+      </div>
+      <p class="note" id="voice-note"></p>
+    </details>
+  </section>
+</div>
+<script id="player-data" type="application/json">{{ player_json|safe }}</script>
+{% endblock %}
+{% block scripts %}<script src="static/player.js"></script>{% endblock %}

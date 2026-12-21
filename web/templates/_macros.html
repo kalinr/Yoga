@@ -1,0 +1,14 @@
+{# Small pieces shared by the gallery, pose pages and cards. #}
+
+{% macro tags(p, names, link=false) %}
+<ul class="tags">
+  <li class="tag level-{{ p.level }}">{{ names.levels[p.level] }}</li>
+  <li class="tag">{{ names.positions[p.position] }}</li>
+  {% for c in p.categories %}<li class="tag soft">{{ names.categories[c] }}</li>{% endfor %}
+  {% if p.sides == 'both' %}<li class="tag soft">Both sides</li>{% endif %}
+</ul>
+{% endmacro %}
+
+{% macro sanskrit(p) %}
+{% if p.sanskrit %}<span class="sanskrit" lang="sa-Latn">{{ p.sanskrit }}</span>{% endif %}
+{% endmacro %}

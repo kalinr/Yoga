@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.title }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+{% if site.noindex %}<meta name="robots" content="noindex">{% endif %}
+<link rel="canonical" href="{{ site.base_url }}{{ page }}">
+<link rel="icon" href="{{ root }}static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}static/style.css">
+{# Embed mode (?embed, used by the player) is set before first paint so the page never flashes its header. #}
+<script>
+(function () {
+  var q = location.search, c = document.documentElement.classList;
+  if (/[?&]embed\b/.test(q)) c.add("embed");
+  var m = q.match(/[?&]side=(left|right)\b/);
+  if (m) c.add("side-" + m[1]);
+})();
+</script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head no-embed no-print">
+  <div class="wrap">
+    <a class="brand" href="{{ root }}index.html">{{ site.title }}</a>
+    <nav aria-label="Site">
+      <a href="{{ root }}index.html"{% if page == 'index.html' %} aria-current="page"{% endif %}>Poses</a>
+      <a href="{{ root }}cards.html"{% if page == 'cards.html' %} aria-current="page"{% endif %}>Cards</a>
+      <a href="{{ root }}player.html"{% if page == 'player.html' %} aria-current="page"{% endif %}>Player</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-foot no-embed no-print">
+  <div class="wrap">
+    <p class="disclaimer">{{ site.disclaimer }}</p>
+    <p>Made by {{ site.author }}. Everything written for this project is public domain (<a href="{{ site.repo }}">source on GitHub</a>). <a href="{{ root }}data/poses.json">The data</a>.</p>
+  </div>
+</footer>
+<script src="{{ root }}static/speech.js"></script>
+<script src="{{ root }}static/site.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

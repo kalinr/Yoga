@@ -1,0 +1,17 @@
+# Image styles (docs/SCHEMA.md, "Images"). Each pose can have images in any number of styles;
+# the site shows the default style and lets people switch. Kalin, 2026-12-20: the first set
+# is simple characters, more styles later.
+
+- id: figure
+  name: Simple figure
+  kind: drawn          # drawn by scripts/figure.py from each pose's `figure` keypoints; nothing to store
+  status: active
+  description: >-
+    Plain, faceless figures drawn from each pose's keypoints. Placeholders until the first
+    AI set is ready, and maybe a style worth keeping on the printed cards.
+
+- id: simple
+  name: Simple characters
+  kind: generated      # AI images, files in outputs/web/img/poses/<style>/
+  status: planned
+  description: The first AI set. Tool, character and look still to be decided (docs/notes/open-questions.md).

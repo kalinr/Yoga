@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sanskrit %}
+{% block title %}Printable cards | {{ site.title }}{% endblock %}
+{% block description %}Print the poses as cards: picture on the front, instructions on the back.{% endblock %}
+{% block body_class %}cards-page{% endblock %}
+{% block main %}
+<header class="page-head no-print">
+  <div class="wrap">
+    <h1>Printable cards</h1>
+    <p class="lede">Pick the poses and a size, then print. For fronts and backs, print double-sided and flip on the long edge.</p>
+  </div>
+</header>
+<div class="wrap no-print">
+  <form id="card-form" class="builder js-only" hidden aria-label="Card options" onsubmit="return false">
+    <fieldset>
+      <legend>Which poses</legend>
+      <label>Level
+        <select name="level"><option value="">All</option>{% for x in tax.levels %}<option value="{{ x.id }}">{{ x.name }}</option>{% endfor %}</select>
+      </label>
+      <label>Position
+        <select name="position"><option value="">All</option>{% for x in tax.positions %}<option value="{{ x.id }}">{{ x.name }}</option>{% endfor %}</select>
+      </label>
+      <label>Kind
+        <select name="category"><option value="">All</option>{% for x in tax.categories %}<option value="{{ x.id }}">{{ x.name }}</option>{% endfor %}</select>
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>Size</legend>
+      <label class="check"><input type="radio" name="size" value="postcard" checked> Postcard, 6 × 4 in (2 a page)</label>
+      <label class="check"><input type="radio" name="size" value="poker"> Playing card, 2.5 × 3.5 in (9 a page)</label>
+      <label class="check"><input type="radio" name="size" value="full"> One per page</label>
+    </fieldset>
+    <fieldset>
+      <legend>Printing</legend>
+      <label class="check"><input type="radio" name="sides" value="duplex" checked> Fronts and backs (double-sided)</label>
+      <label class="check"><input type="radio" name="sides" value="front"> Fronts only</label>
+      <label>Paper
+        <select name="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select>
+      </label>
+    </fieldset>
+    <div class="form-actions">
+      <button type="button" class="btn primary" onclick="window.print()">Print</button>
+      <output class="count" aria-live="polite"></output>
+    </div>
+    <p class="note">In the print dialog, set margins to "None" and scale to 100%, so the backs line up with the fronts.</p>
+  </form>
+  <noscript><p class="note">The card layout is built in your browser, so this page needs JavaScript. Without it, here are the cards one after another.</p></noscript>
+</div>
+<div id="sheets" class="sheets"></div>
+<div id="card-source" class="card-source">
+  {% for p in poses %}
+  <div class="card" data-level="{{ p.level }}" data-position="{{ p.position }}" data-categories="{{ p.categories|join(' ') }}">
+    <div class="card-face card-front">
+      <div class="card-figure">{{ p.svg|safe }}</div>
+      <div class="card-title">
+        <h2>{{ p.name }}</h2>
+        <p>{{ sanskrit(p) }}</p>
+        <p class="card-meta">{{ names.levels[p.level] }} · {{ names.positions[p.position] }}{% if p.sides == 'both' %} · both sides{% endif %}</p>
+      </div>
+    </div>
+    <div class="card-face card-back">
+      <h2>{{ p.name }}</h2>
+      <ol>{% for s in p.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+      <p class="card-hold">Hold about {{ p.hold }} seconds{% if p.sides == 'both' %}, then the other side{% endif %}.</p>
+      {% if p.cautions %}<p class="card-care">{{ p.cautions[0] }}</p>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="static/cards.js"></script>{% endblock %}

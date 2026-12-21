@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import tags, sanskrit %}
+{% block body_class %}gallery-page{% endblock %}
+{% block main %}
+<header class="page-head">
+  <div class="wrap">
+    <h1>{{ site.title }}</h1>
+    <p class="lede">{{ site.intro }}</p>
+  </div>
+</header>
+<div class="wrap">
+  <form class="filters js-only" hidden aria-label="Filter the poses" onsubmit="return false">
+    <label class="search">Find <input type="search" name="q" placeholder="Name or Sanskrit" autocomplete="off"></label>
+    <label>Level
+      <select name="level">
+        <option value="">Any</option>
+        {% for x in tax.levels %}<option value="{{ x.id }}">{{ x.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Position
+      <select name="position">
+        <option value="">Any</option>
+        {% for x in tax.positions %}<option value="{{ x.id }}">{{ x.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Kind
+      <select name="category">
+        <option value="">Any</option>
+        {% for x in tax.categories %}<option value="{{ x.id }}">{{ x.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <output class="count" aria-live="polite"></output>
+  </form>
+  <ul class="pose-grid">
+    {% for p in poses %}
+    <li class="pose-tile" data-level="{{ p.level }}" data-position="{{ p.position }}" data-categories="{{ p.categories|join(' ') }}"
+        data-search="{{ (p.name ~ ' ' ~ (p.sanskrit or '') ~ ' ' ~ (p.aka or [])|join(' '))|lower }}">
+      <a href="poses/{{ p.id }}.html">
+        <span class="tile-figure" aria-hidden="true">{{ p.svg|safe }}</span>
+        <span class="tile-name">{{ p.name }}</span>
+        {{ sanskrit(p) }}
+      </a>
+      {{ tags(p, names) }}
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="empty" hidden>No poses match. Try fewer filters.</p>
+</div>
+{% endblock %}

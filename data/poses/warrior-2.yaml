@@ -1,0 +1,63 @@
+id: warrior-2
+name: Warrior II
+sanskrit: Vīrabhadrāsana II
+say: veer ah bah DRAH sah nah two
+aka: [Virabhadrasana II, Warrior Two]
+level: beginner
+position: standing
+categories: [strength, hip-opener]
+sides: both
+hold: 30
+summary: >-
+  A wide, strong stance with the arms reaching in opposite directions and the gaze steady over the front hand.
+steps:
+  - From Mountain Pose, step your feet wide apart, about a leg's length.
+  - Turn your right foot out so it points to the front of your mat, and turn your left toes in slightly.
+  - Raise your arms to shoulder height, reaching out over each leg, palms down.
+  - Bend your right knee until it's over your right ankle, pointing toward your middle toes. Keep your left leg straight and strong.
+  - Keep your torso upright over your hips and your shoulders relaxed.
+  - Turn your head to look past your right fingertips.
+cue: >-
+  Step your feet wide apart. Turn your right foot out to the front, and your left toes in a little.
+  Raise your arms to shoulder height, reaching out over each leg. Bend your right knee over your right ankle,
+  and keep your left leg straight and strong. Stay upright over your hips, shoulders soft.
+  Look out past your right fingertips.
+release: Straighten your right leg, lower your arms, turn your feet to face forward and step them together.
+easier:
+  - Bend your front knee less, or shorten your stance.
+  - Rest your hands on your hips.
+harder:
+  - Bend deeper, toward your front thigh being parallel to the floor.
+  - Hold for longer.
+stretches: [inner thighs and groin, chest]
+strengthens: [legs, shoulders]
+cautions:
+  - Keep your front knee over your ankle, not drifting past your toes or falling inward.
+  - If your neck is uncomfortable, look straight ahead instead of over your hand.
+related: [mountain, tree, downward-facing-dog]
+figure:
+  view: front
+  look: left
+  points:
+    head: [100, 63]
+    neck: [100, 78]
+    shoulder_r: [81, 84]
+    shoulder_l: [119, 84]
+    elbow_r: [52, 84]
+    elbow_l: [148, 84]
+    wrist_r: [26, 84]
+    wrist_l: [174, 84]
+    hand_r: [16, 84]
+    hand_l: [184, 84]
+    hip_r: [91, 134]
+    hip_l: [109, 134]
+    knee_r: [51, 137]
+    knee_l: [143, 156]
+    ankle_r: [51, 178]
+    ankle_l: [176, 178]
+    toe_r: [37, 185]
+    toe_l: [173, 186]
+images: []
+sources: []
+verified: false
+notes: Written from general knowledge for the repo setup (2026-12-20). Needs sources and a check.

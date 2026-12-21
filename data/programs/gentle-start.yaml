@@ -1,0 +1,18 @@
+id: gentle-start
+title: Gentle start
+description: >-
+  Six beginner poses, standing to the floor, about eight minutes with the spoken instructions.
+level: beginner
+steps:
+  - pose: mountain
+    hold: 30
+  - pose: tree
+    hold: 30          # two-sided poses do the right side, then the left (sides: both is the default)
+  - pose: warrior-2
+    hold: 30
+  - pose: downward-facing-dog
+    hold: 45
+  - pose: cobra
+    hold: 20
+  - pose: childs-pose
+    hold: 60

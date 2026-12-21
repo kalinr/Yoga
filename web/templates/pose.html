@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% from "_macros.html" import tags, sanskrit %}
+{% block title %}{{ pose.name }}{% if pose.sanskrit %} ({{ pose.sanskrit }}){% endif %} | {{ site.title }}{% endblock %}
+{% block description %}{{ pose.summary }}{% endblock %}
+{% block body_class %}pose-page{% endblock %}
+{% block main %}
+<article class="pose" data-pose="{{ pose.id }}">
+  <div class="wrap">
+    <p class="crumbs no-embed"><a href="../index.html">All poses</a></p>
+    <header class="pose-head">
+      <h1>{{ pose.name }}</h1>
+      <p class="names">
+        {{ sanskrit(pose) }}
+        {% if pose.say %}<span class="say">say it: {{ pose.say }}</span>{% endif %}
+      </p>
+      <p class="side-badge embed-only" aria-hidden="true"><span class="if-right">Right side</span><span class="if-left">Left side</span></p>
+      <div class="no-embed">{{ tags(pose, names) }}</div>
+    </header>
+    <div class="pose-body">
+      <figure class="pose-figure">
+        {{ pose.svg|safe }}
+        <figcaption class="no-embed">Simple figure. Illustrations to come.</figcaption>
+      </figure>
+      <div class="pose-text">
+        <p class="summary">{{ pose.summary }}</p>
+        <p class="no-embed listen-row js-only" hidden>
+          <button type="button" class="btn listen" data-say="{{ pose.spoken|tojson|forceescape }}" data-sides="{{ pose.sides }}">Read it to me</button>
+        </p>
+        <section class="steps-section">
+          <h2>Getting into it</h2>
+          <ol class="steps" data-mirror>
+            {% for s in pose.steps %}<li>{{ s }}</li>{% endfor %}
+          </ol>
+          {% if pose.sides == 'both' %}<p class="note no-embed">These steps are for the right side. Then repeat them on the left, swapping left and right.</p>{% endif %}
+        </section>
+        <p class="hold"><strong>Hold</strong> for about {{ pose.hold }} seconds{% if pose.sides == 'both' %} on each side{% endif %}, breathing steadily.</p>
+        {% if pose.release %}
+        <section class="no-embed">
+          <h2>Coming out</h2>
+          <p data-mirror>{{ pose.release }}</p>
+        </section>
+        {% endif %}
+        {% if pose.easier or pose.harder %}
+        <section class="variations no-embed">
+          {% if pose.easier %}<div><h2>Make it easier</h2><ul>{% for s in pose.easier %}<li>{{ s }}</li>{% endfor %}</ul></div>{% endif %}
+          {% if pose.harder %}<div><h2>Make it harder</h2><ul>{% for s in pose.harder %}<li>{{ s }}</li>{% endfor %}</ul></div>{% endif %}
+        </section>
+        {% endif %}
+        {% if pose.stretches or pose.strengthens %}
+        <section class="no-embed">
+          <h2>Where you'll feel it</h2>
+          <dl class="feel">
+            {% if pose.stretches %}<dt>Stretches</dt><dd>{{ pose.stretches|join(', ')|capitalize }}</dd>{% endif %}
+            {% if pose.strengthens %}<dt>Strengthens</dt><dd>{{ pose.strengthens|join(', ')|capitalize }}</dd>{% endif %}
+          </dl>
+        </section>
+        {% endif %}
+        {% if pose.cautions %}
+        <section class="cautions">
+          <h2>Take care</h2>
+          <ul>{% for s in pose.cautions %}<li>{{ s }}</li>{% endfor %}</ul>
+        </section>
+        {% endif %}
+        {% if pose.related %}
+        <section class="related no-embed">
+          <h2>Goes well with</h2>
+          <ul class="mini-grid">
+            {% for r in pose.related %}{% set q = by_id[r] %}
+            <li><a href="{{ q.id }}.html"><span class="tile-figure" aria-hidden="true">{{ q.svg|safe }}</span>{{ q.name }}</a></li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+        <section class="sources no-embed">
+          {% if pose.sources %}
+          <h2>Sources</h2>
+          <ul>{% for s in pose.sources %}<li><a href="{{ s.url }}">{{ s.title }}</a></li>{% endfor %}</ul>
+          {% endif %}
+          {% if not pose.verified %}<p class="note draft">Draft: this page hasn't been checked against sources yet.</p>{% endif %}
+        </section>
+      </div>
+    </div>
+    <nav class="prev-next no-embed" aria-label="More poses">
+      {% if pose.prev %}<a rel="prev" href="{{ pose.prev.id }}.html"><span>Previous</span>{{ pose.prev.name }}</a>{% else %}<span></span>{% endif %}
+      {% if pose.next %}<a rel="next" href="{{ pose.next.id }}.html"><span>Next</span>{{ pose.next.name }}</a>{% endif %}
+    </nav>
+  </div>
+</article>
+{% endblock %}

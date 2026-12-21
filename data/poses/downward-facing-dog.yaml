@@ -1,0 +1,55 @@
+id: downward-facing-dog
+name: Downward-Facing Dog
+sanskrit: Adho Mukha Śvānāsana
+say: AH doh MOO kah shvah NAH sah nah
+aka: [Down Dog, Adho Mukha Svanasana]
+level: beginner
+position: hands-and-feet
+categories: [inversion, forward-fold, strength]
+sides: none
+hold: 45
+summary: >-
+  An upside-down V: hands and feet pressing into the floor, hips high, spine long.
+steps:
+  - Start on your hands and knees, with your hands just in front of your shoulders and your knees under your hips.
+  - Spread your fingers wide and press firmly through your palms.
+  - Tuck your toes under, lift your knees off the floor and send your hips up and back.
+  - Keep your knees bent at first so your spine can lengthen, then straighten your legs as far as is comfortable, heels reaching toward the floor.
+  - Let your head hang between your upper arms, neck relaxed.
+  - Breathe steadily.
+cue: >-
+  Come onto your hands and knees. Spread your fingers wide and press through your palms.
+  Tuck your toes, lift your knees, and send your hips up and back. Keep your knees soft while your spine lengthens,
+  then straighten your legs as much as feels good, heels reaching toward the floor.
+  Let your head hang, neck relaxed, and breathe.
+release: Bend your knees, lower them to the floor, and rest in Child's Pose.
+easier:
+  - Keep your knees bent the whole time.
+  - Put your hands on the seat of a sturdy chair or against a wall.
+harder:
+  - Lift one leg high behind you (Three-Legged Dog), then switch.
+stretches: [hamstrings, calves, shoulders]
+strengthens: [arms, shoulders]
+cautions:
+  - If your wrists hurt, shift weight into your fingertips, or come down onto your forearms (Dolphin Pose).
+  - Your head is below your heart here. If you have glaucoma, uncontrolled high blood pressure or another condition where that matters, check with your doctor first.
+related: [childs-pose, cobra, warrior-2]
+figure:
+  view: side
+  near: l
+  look: down
+  points:
+    head: [67, 158]
+    neck: [75, 151]
+    shoulder: [80, 145]
+    elbow: [59, 165]
+    wrist: [40, 182]
+    hand: [27, 185]
+    hip: [115, 111]
+    knee: [137, 145]
+    ankle: [160, 178]
+    toe: [147, 185]
+images: []
+sources: []
+verified: false
+notes: Written from general knowledge for the repo setup (2026-12-20). Needs sources and a check.

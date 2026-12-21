@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player | Yoga Poses</title>
+<meta name="description" content="Build a yoga program and let the player talk you through it, pose by pose.">
+<meta name="robots" content="noindex"><link rel="canonical" href="https://www.kalinflash.com/yoga/player.html">
+<link rel="icon" href="static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/style.css">
+<script>
+(function () {
+  var q = location.search, c = document.documentElement.classList;
+  if (/[?&]embed\b/.test(q)) c.add("embed");
+  var m = q.match(/[?&]side=(left|right)\b/);
+  if (m) c.add("side-" + m[1]);
+})();
+</script>
+</head>
+<body class="player-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head no-embed no-print">
+  <div class="wrap">
+    <a class="brand" href="index.html">Yoga Poses</a>
+    <nav aria-label="Site">
+      <a href="index.html">Poses</a>
+      <a href="cards.html">Cards</a>
+      <a href="player.html" aria-current="page">Player</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap player-wrap">
+  <section class="stage" id="stage" aria-label="Now playing">
+    <iframe id="frame" title="The current pose" src="about:blank"></iframe>
+    <div class="hud">
+      <div class="hud-now">
+        <p class="hud-step"><span id="hud-count"></span> <span id="hud-side"></span></p>
+        <p class="hud-name" id="hud-name">Choose a program and press Start</p>
+        <p class="hud-caption" id="hud-caption" aria-live="polite"></p>
+      </div>
+      <div class="hud-timer" id="hud-timer" aria-live="off"></div>
+      <div class="hud-controls">
+        <button type="button" class="btn icon" id="btn-prev" aria-label="Previous pose" title="Previous (←)">⏮</button>
+        <button type="button" class="btn primary big" id="btn-play">Start</button>
+        <button type="button" class="btn icon" id="btn-next" aria-label="Next pose" title="Next (→)">⏭</button>
+        <button type="button" class="btn icon" id="btn-stop" aria-label="Stop" title="Stop">⏹</button>
+        <button type="button" class="btn icon" id="btn-full" aria-label="Full screen" title="Full screen">⛶</button>
+      </div>
+      <progress id="hud-progress" max="1" value="0"></progress>
+    </div>
+  </section>
+
+  <section class="builder program-builder" aria-label="Program">
+    <div class="row">
+      <label class="grow">Program
+        <select id="program-pick"></select>
+      </label>
+      <label class="grow">Title <input id="program-title" type="text"></label>
+    </div>
+    <p class="note" id="program-desc"></p>
+    <ol id="steps" class="step-list"></ol>
+    <div class="row">
+      <label class="grow">Add a pose <select id="add-pose"></select></label>
+      <button type="button" class="btn" id="btn-add">Add</button>
+    </div>
+    <p class="total" id="total"></p>
+    <div class="row">
+      <button type="button" class="btn" id="btn-save">Save in this browser</button>
+      <button type="button" class="btn" id="btn-share">Copy a link to this program</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+
+    <details class="settings">
+      <summary>Voice and timing</summary>
+      <div class="row">
+        <label class="grow">Voice <select id="voice"></select></label>
+        <label>Speed <input id="rate" type="range" min="0.6" max="1.4" step="0.05"></label>
+      </div>
+      <div class="row">
+        <label>Read the full instructions
+          <select id="instructions">
+            <option value="first">the first time a pose comes up</option>
+            <option value="always">every time</option>
+            <option value="never">never (just the names)</option>
+          </select>
+        </label>
+        <label>Quiet between poses <input id="gap" type="number" min="0" max="60" step="1"> s</label>
+        <label class="check"><input id="chime" type="checkbox"> Chime when a hold ends</label>
+      </div>
+      <p class="note" id="voice-note"></p>
+    </details>
+  </section>
+</div>
+<script id="player-data" type="application/json">{"poses": {"childs-pose": {"name": "Child's Pose", "sanskrit": "Bālāsana", "say": "bah LAH sah nah", "level": "beginner", "position": "kneeling", "sides": "none", "hold": 60, "spoken": ["Kneel and sit back on your heels, big toes together, knees together or apart.", "Fold forward from your hips.", "Rest your forehead down, on the floor or on a cushion.", "Reach your arms forward, or let them rest by your sides.", "Breathe into your back and let it soften."], "url": "poses/childs-pose.html"}, "cobra": {"name": "Cobra Pose", "sanskrit": "Bhujaṅgāsana", "say": "boo jang GAH sah nah", "level": "beginner", "position": "prone", "sides": "none", "hold": 20, "spoken": ["Lie on your belly, legs long behind you, tops of your feet down.", "Place your hands under your shoulders, elbows close to your sides.", "Press your feet and thighs into the floor.", "As you breathe in, lift your head and chest, using your back more than your arms.", "Keep your elbows bent and your shoulders down.", "Only go as high as feels good."], "url": "poses/cobra.html"}, "downward-facing-dog": {"name": "Downward-Facing Dog", "sanskrit": "Adho Mukha Śvānāsana", "say": "AH doh MOO kah shvah NAH sah nah", "level": "beginner", "position": "hands-and-feet", "sides": "none", "hold": 45, "spoken": ["Come onto your hands and knees.", "Spread your fingers wide and press through your palms.", "Tuck your toes, lift your knees, and send your hips up and back.", "Keep your knees soft while your spine lengthens, then straighten your legs as much as feels good, heels reaching toward the floor.", "Let your head hang, neck relaxed, and breathe."], "url": "poses/downward-facing-dog.html"}, "mountain": {"name": "Mountain Pose", "sanskrit": "Tāḍāsana", "say": "tah DAH sah nah", "level": "beginner", "position": "standing", "sides": "none", "hold": 30, "spoken": ["Stand tall, with your feet together or a little apart.", "Press evenly through both feet.", "Firm your thighs, but keep your knees soft.", "Lengthen up through the crown of your head.", "Let your shoulders relax down, arms long by your sides.", "Breathe slowly."], "url": "poses/mountain.html"}, "tree": {"name": "Tree Pose", "sanskrit": "Vṛkṣāsana", "say": "vrik SHAH sah nah", "level": "beginner", "position": "standing", "sides": "both", "hold": 30, "spoken": ["Shift your weight onto your left foot.", "Bend your right knee and place the sole of your right foot on your inner left thigh or calf, never on the knee.", "Press your foot and leg into each other.", "Bring your palms together at your chest, or reach your arms up.", "Find a still point to look at, and breathe."], "url": "poses/tree.html"}, "warrior-2": {"name": "Warrior II", "sanskrit": "Vīrabhadrāsana II", "say": "veer ah bah DRAH sah nah two", "level": "beginner", "position": "standing", "sides": "both", "hold": 30, "spoken": ["Step your feet wide apart.", "Turn your right foot out to the front, and your left toes in a little.", "Raise your arms to shoulder height, reaching out over each leg.", "Bend your right knee over your right ankle, and keep your left leg straight and strong.", "Stay upright over your hips, shoulders soft.", "Look out past your right fingertips."], "url": "poses/warrior-2.html"}}, "order": ["childs-pose", "cobra", "downward-facing-dog", "mountain", "tree", "warrior-2"], "programs": [{"id": "gentle-start", "title": "Gentle start", "description": "Six beginner poses, standing to the floor, about eight minutes with the spoken instructions.", "level": "beginner", "steps": [{"pose": "mountain", "hold": 30}, {"pose": "tree", "hold": 30}, {"pose": "warrior-2", "hold": 30}, {"pose": "downward-facing-dog", "hold": 45}, {"pose": "cobra", "hold": 20}, {"pose": "childs-pose", "hold": 60}]}, {"id": "quick-test", "title": "Two-minute test run", "description": "Three poses with short holds, for trying the player (voices, timing, the chime) without doing a whole session.", "level": "beginner", "steps": [{"pose": "mountain", "hold": 10}, {"pose": "tree", "hold": 10, "sides": "right"}, {"pose": "childs-pose", "hold": 15}]}], "settings": {"gap": 4, "instructions": "first", "chime": true, "rate": 0.95, "halfway": 40}, "levels": {"beginner": "Beginner", "intermediate": "Intermediate", "advanced": "Advanced"}}</script>
+</main>
+<footer class="site-foot no-embed no-print">
+  <div class="wrap">
+    <p class="disclaimer">These pages describe poses; they don&#39;t replace a teacher or medical advice. Move gently, skip anything that hurts, and check with a doctor if you&#39;re pregnant, injured or have a health condition.</p>
+    <p>Made by Kalin Ringkvist. Everything written for this project is public domain (<a href="https://github.com/kalinr/Yoga">source on GitHub</a>). <a href="data/poses.json">The data</a>.</p>
+  </div>
+</footer>
+<script src="static/speech.js"></script>
+<script src="static/site.js"></script>
+<script src="static/player.js"></script></body>
+</html>

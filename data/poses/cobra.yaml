@@ -1,0 +1,54 @@
+id: cobra
+name: Cobra Pose
+sanskrit: Bhujaṅgāsana
+say: boo jang GAH sah nah
+aka: [Bhujangasana]
+level: beginner
+position: prone
+categories: [backbend]
+sides: none
+hold: 20
+summary: >-
+  Lying on the belly and lifting the chest, using the back more than the arms.
+steps:
+  - Lie on your belly with your legs stretched out behind you, the tops of your feet on the floor.
+  - Place your hands under your shoulders, fingers pointing forward, elbows close to your sides.
+  - Press the tops of your feet and your thighs into the floor.
+  - As you breathe in, lift your head and chest, using your back muscles more than your arms. Keep your elbows bent.
+  - Keep your shoulders down, away from your ears, and your neck long, looking ahead or slightly up.
+  - Rise only as high as feels good in your lower back.
+cue: >-
+  Lie on your belly, legs long behind you, tops of your feet down. Place your hands under your shoulders,
+  elbows close to your sides. Press your feet and thighs into the floor. As you breathe in, lift your head and chest,
+  using your back more than your arms. Keep your elbows bent and your shoulders down. Only go as high as feels good.
+release: As you breathe out, lower your chest and forehead to the floor, turn your head to one side and rest.
+easier:
+  - Lift only a little, with your hands barely pressing (Baby Cobra).
+  - Rest on your forearms instead (Sphinx Pose).
+harder:
+  - Lift your hands a moment off the floor, staying up with your back muscles alone.
+stretches: [chest, belly, fronts of the shoulders]
+strengthens: [back]
+cautions:
+  - If your lower back complains, stay lower or come into Sphinx Pose.
+  - Skip poses on your belly once pregnancy makes them uncomfortable.
+related: [childs-pose, downward-facing-dog]
+figure:
+  view: side
+  near: l
+  look: left
+  points:
+    head: [42, 117]
+    neck: [50, 130]
+    shoulder: [57, 140]
+    elbow: [74, 162]
+    wrist: [60, 182]
+    hand: [48, 185]
+    hip: [95, 176]
+    knee: [135, 179]
+    ankle: [175, 180]
+    toe: [190, 184]
+images: []
+sources: []
+verified: false
+notes: Written from general knowledge for the repo setup (2026-12-20). Needs sources and a check.

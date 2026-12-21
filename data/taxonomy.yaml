@@ -1,0 +1,60 @@
+# The words every pose is tagged with (docs/SCHEMA.md, "Tags"). build.py rejects any pose
+# that uses an id not listed here. Order here is the order filters and tags show in.
+
+levels:
+  - id: beginner
+    name: Beginner
+    description: Safe to try on your own if you're new to yoga.
+  - id: intermediate
+    name: Intermediate
+    description: Needs some strength, flexibility or balance built in the beginner poses.
+  - id: advanced
+    name: Advanced
+    description: Learn these with a teacher.
+
+# Where the body is. One per pose, so people can build a program for what they can do
+# (standing only, or lying in bed).
+positions:
+  - id: standing
+    name: Standing
+  - id: seated
+    name: Seated
+  - id: kneeling
+    name: Kneeling
+  - id: hands-and-feet
+    name: On hands and feet
+  - id: prone
+    name: Lying face down
+  - id: supine
+    name: Lying on your back
+  - id: inverted
+    name: Upside down
+  - id: arm-balance
+    name: Balancing on the arms
+
+# What the pose does. A pose can have several.
+categories:
+  - id: foundation
+    name: Foundation
+    description: A base shape other poses start from.
+  - id: balance
+    name: Balance
+  - id: strength
+    name: Strength
+  - id: forward-fold
+    name: Forward fold
+  - id: backbend
+    name: Backbend
+  - id: twist
+    name: Twist
+  - id: side-bend
+    name: Side bend
+  - id: hip-opener
+    name: Hip opener
+  - id: inversion
+    name: Inversion
+    description: Head below the heart.
+  - id: arm-balance
+    name: Arm balance
+  - id: rest
+    name: Rest

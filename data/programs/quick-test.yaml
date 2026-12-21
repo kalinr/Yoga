@@ -1,0 +1,13 @@
+id: quick-test
+title: Two-minute test run
+description: >-
+  Three poses with short holds, for trying the player (voices, timing, the chime) without doing a whole session.
+level: beginner
+steps:
+  - pose: mountain
+    hold: 10
+  - pose: tree
+    hold: 10
+    sides: right
+  - pose: childs-pose
+    hold: 15

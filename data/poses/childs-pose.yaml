@@ -1,0 +1,52 @@
+id: childs-pose
+name: Child's Pose
+sanskrit: Bālāsana
+say: bah LAH sah nah
+aka: [Balasana]
+level: beginner
+position: kneeling
+categories: [rest, forward-fold, hip-opener]
+sides: none
+hold: 60
+summary: >-
+  Folded forward over the knees, forehead down. The pose to come back to whenever you need a rest.
+steps:
+  - Kneel on the floor and sit back on your heels. Bring your big toes together, and keep your knees together or apart, whichever is more comfortable.
+  - Fold forward from your hips, resting your belly on your thighs, or between them if your knees are apart.
+  - Rest your forehead on the floor, a folded blanket or a block.
+  - Stretch your arms forward with your palms down, or rest them alongside your body, palms up.
+  - Breathe into your back and let it soften.
+cue: >-
+  Kneel and sit back on your heels, big toes together, knees together or apart. Fold forward from your hips.
+  Rest your forehead down, on the floor or on a cushion. Reach your arms forward, or let them rest by your sides.
+  Breathe into your back and let it soften.
+release: Walk your hands back toward your knees and slowly sit up.
+easier:
+  - Put a cushion between your calves and thighs, or under your hips.
+  - Rest your forehead on a pillow or your stacked fists.
+  - Spread your knees wide to make room for your belly.
+harder: []
+stretches: [back, hips, thighs, ankles]
+strengthens: []
+cautions:
+  - If your knees hurt, put a folded blanket behind them, or rest lying on your back instead.
+related: [downward-facing-dog, cobra]
+figure:
+  view: side
+  near: l
+  look: down
+  points:
+    head: [58, 173]
+    neck: [68, 166]
+    shoulder: [78, 160]
+    elbow: [52, 176]
+    wrist: [27, 182]
+    hand: [15, 184]
+    hip: [122, 160]
+    knee: [85, 180]
+    ankle: [126, 181]
+    toe: [140, 185]
+images: []
+sources: []
+verified: false
+notes: Written from general knowledge for the repo setup (2026-12-20). Needs sources and a check.

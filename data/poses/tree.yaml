@@ -1,0 +1,60 @@
+id: tree
+name: Tree Pose
+sanskrit: Vṛkṣāsana
+say: vrik SHAH sah nah
+aka: [Vrksasana]
+level: beginner
+position: standing
+categories: [balance, hip-opener]
+sides: both
+hold: 30
+summary: >-
+  Balancing on one leg, rooted through the standing foot and growing tall through the crown.
+steps:
+  - Start in Mountain Pose and shift your weight onto your left foot.
+  - Bend your right knee and place the sole of your right foot on your inner left thigh or inner calf, never against the side of the knee.
+  - Press your foot and standing leg into each other, and let your right knee open out to the side.
+  - Bring your palms together at your chest, or reach your arms overhead.
+  - Fix your gaze on a still point in front of you and breathe.
+cue: >-
+  Shift your weight onto your left foot. Bend your right knee and place the sole of your right foot
+  on your inner left thigh or calf, never on the knee. Press your foot and leg into each other.
+  Bring your palms together at your chest, or reach your arms up. Find a still point to look at, and breathe.
+release: Lower your arms, bring your right foot back to the floor and stand evenly on both feet.
+easier:
+  - Rest your right heel on your left ankle with your toes on the floor, like a kickstand.
+  - Stand beside a wall and touch it with one hand.
+harder:
+  - Reach your arms overhead.
+  - Close your eyes.
+stretches: [inner thigh and hip of the lifted leg]
+strengthens: [standing leg, ankle and foot]
+cautions:
+  - Keep the lifted foot above or below the knee, not pressing on the joint.
+related: [mountain, warrior-2]
+figure:
+  view: front
+  look: front
+  points:
+    head: [100, 27]
+    neck: [100, 42]
+    shoulder_r: [81, 48]
+    shoulder_l: [119, 48]
+    elbow_r: [76, 19]
+    elbow_l: [124, 19]
+    wrist_r: [98, 4]
+    wrist_l: [102, 4]
+    hand_r: [99, -8]
+    hand_l: [101, -8]
+    hip_r: [91, 97]
+    hip_l: [109, 97]
+    knee_r: [62, 122]
+    knee_l: [109, 138]
+    ankle_r: [100, 114]
+    ankle_l: [108, 178]
+    toe_r: [104, 132]
+    toe_l: [111, 185]
+images: []
+sources: []
+verified: false
+notes: Written from general knowledge for the repo setup (2026-12-20). Needs sources and a check.
